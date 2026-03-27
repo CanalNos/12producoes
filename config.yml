@@ -1,0 +1,33 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "images"
+
+collections:
+  - name: "musica"
+    label: "Músicas"
+    folder: "data/songs"
+    create: true
+    slug: "{{title}}"
+    fields:
+      - { label: "Título", name: "title", widget: "string" }
+      - { label: "Artista", name: "artist", widget: "string" }
+      - { label: "Capa", name: "cover", widget: "image" }
+      - { label: "Arquivo Áudio", name: "url", widget: "file" }
+      - { label: "Gênero", name: "genre", widget: "select", options: ["Kizomba", "Semba", "Rap"] }
+
+  - name: "precos"
+    label: "Planos e Preços"
+    files:
+      - label: "Tabela de Preços"
+        name: "pricing"
+        file: "data/pricing.json"
+        fields:
+          - name: "plans"
+            label: "Planos"
+            widget: "list"
+            fields:
+              - { label: "Nome", name: "name", widget: "string" }
+              - { label: "Preço", name: "price", widget: "string" }
